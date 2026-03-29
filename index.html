@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <!-- 禁止缩放，防止双击放大干扰触摸操作 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>火车梦境</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; background: #0a0a12; overflow: hidden; }
+    canvas {
+      display: block;
+      /* 撑满整个视口，触摸坐标与逻辑像素一致 */
+      width: 100vw;
+      height: 100vh;
+      touch-action: none;
+    }
+    /* 隐藏输入框：移出屏幕外触发手机键盘，游戏画布负责显示字符 */
+    #mobile-input {
+      position: fixed;
+      top: -200px;
+      left: 0;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      font-size: 16px;
+      border: none;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+  <input id="mobile-input" type="tel" inputmode="numeric" autocomplete="off">
+
+  <!-- 1. 先加载 polyfill，定义 window.wx -->
+  <script src="wx-polyfill.js"></script>
+  <!-- 2. 再加载游戏入口（ES module，代码完全不变）-->
+  <script type="module" src="game.js"></script>
+</body>
+</html>

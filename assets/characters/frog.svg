@@ -1,0 +1,23 @@
+<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+  <!-- body -->
+  <ellipse cx="40" cy="56" rx="28" ry="20" fill="#16a34a"/>
+  <!-- head bulges -->
+  <circle cx="24" cy="36" r="13" fill="#16a34a"/>
+  <circle cx="56" cy="36" r="13" fill="#16a34a"/>
+  <!-- top head -->
+  <ellipse cx="40" cy="42" rx="20" ry="14" fill="#15803d"/>
+  <!-- eye bulges -->
+  <circle cx="24" cy="28" r="10" fill="#166534"/>
+  <circle cx="56" cy="28" r="10" fill="#166534"/>
+  <circle cx="24" cy="28" r="6.5" fill="white"/>
+  <circle cx="56" cy="28" r="6.5" fill="white"/>
+  <circle cx="26" cy="28" r="3.5" fill="#052e16"/>
+  <circle cx="58" cy="28" r="3.5" fill="#052e16"/>
+  <circle cx="27" cy="26" r="1.2" fill="white"/>
+  <circle cx="59" cy="26" r="1.2" fill="white"/>
+  <!-- mouth -->
+  <path d="M30,48 Q40,54 50,48" stroke="#052e16" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- legs -->
+  <ellipse cx="14" cy="68" rx="9" ry="5" fill="#166534" transform="rotate(-20,14,68)"/>
+  <ellipse cx="66" cy="68" rx="9" ry="5" fill="#166534" transform="rotate(20,66,68)"/>
+</svg>

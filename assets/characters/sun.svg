@@ -1,0 +1,23 @@
+<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+  <g opacity="0.75">
+    <polygon points="40,2 43,14 37,14" fill="#fde047"/>
+    <polygon points="40,66 43,78 37,78" fill="#fde047"/>
+    <polygon points="2,40 14,43 14,37" fill="#fde047"/>
+    <polygon points="66,40 78,43 78,37" fill="#fde047"/>
+    <polygon points="12,12 20,20 14,22" fill="#fde047"/>
+    <polygon points="60,60 68,68 62,70" fill="#fde047"/>
+    <polygon points="68,12 60,20 66,22" fill="#fde047"/>
+    <polygon points="20,60 12,68 18,70" fill="#fde047"/>
+  </g>
+  <circle cx="40" cy="40" r="24" fill="#f97316"/>
+  <circle cx="40" cy="40" r="18" fill="#fb923c"/>
+  <ellipse cx="32" cy="38" rx="6" ry="7" fill="white"/>
+  <ellipse cx="48" cy="38" rx="6" ry="7" fill="white"/>
+  <circle cx="33" cy="39" r="3.5" fill="#431407"/>
+  <circle cx="49" cy="39" r="3.5" fill="#431407"/>
+  <circle cx="34" cy="37" r="1.2" fill="white"/>
+  <circle cx="50" cy="37" r="1.2" fill="white"/>
+  <path d="M33,50 Q40,57 47,50" stroke="#7c2d12" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M28,32 C30,29 36,30" stroke="#c2410c" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M44,30 C48,28 52,30" stroke="#c2410c" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>
