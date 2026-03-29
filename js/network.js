@@ -28,9 +28,10 @@ export class NetworkManager {
     this.onPlayerBomb = null;  // 其他玩家放置炸弹
     this.onPlayerRocketKill = null; // 其他玩家使用火箭必杀
     this.onPickup = null;      // 其他玩家拾取道具/金币
-    this.onRoomCreated = null; // 私人房间已创建（返回 code）
-    this.onRoomError = null;   // 加入失败（房间不存在）
-    this.onGameOver = null;    // 游戏结束
+    this.onRoomCreated = null;  // 私人房间已创建（返回 code）
+    this.onRoomError = null;    // 加入失败（房间不存在）
+    this.onGameOver = null;     // 游戏结束
+    this.onDisconnect = null;   // WebSocket 断线
   }
 
   // ========== 连接服务器 ==========
@@ -60,6 +61,7 @@ export class NetworkManager {
       wx.onSocketClose(() => {
         console.log('[NET] 连接断开');
         this.connected = false;
+        if (this.onDisconnect) this.onDisconnect();
       });
 
       wx.onSocketError((err) => {
@@ -144,6 +146,12 @@ export class NetworkManager {
     this._send({ type: 'use_item', roomId: this.roomId, item });
   }
 
+  // 火箭冲刺开始，通知对手生成残影
+  sendRocketDash(data) {
+    if (!this.connected) return;
+    this._send({ type: 'rocket_dash', roomId: this.roomId, ...data });
+  }
+
   // ========== 消息处理 ==========
   _onMessage(msg) {
     switch (msg.type) {
@@ -180,6 +188,9 @@ export class NetworkManager {
         break;
       case 'item_used':
         if (this.onItemUsed) this.onItemUsed(msg);
+        break;
+      case 'player_rocket_dash':
+        if (this.onPlayerRocketDash) this.onPlayerRocketDash(msg);
         break;
       default:
         console.log('[NET] 未知消息类型:', msg.type);

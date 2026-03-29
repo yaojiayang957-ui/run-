@@ -247,7 +247,8 @@ wss.on('connection', (ws) => {
       case 'rocket_kill': handleRocketKill(ws, msg);  break;
       case 'pickup':   handlePickup(ws, msg);  break;
       case 'win':      handleWin(ws, msg);     break;
-      case 'use_item': handleUseItem(ws, msg); break;
+      case 'use_item':    handleUseItem(ws, msg);    break;
+      case 'rocket_dash': handleRocketDash(ws, msg); break;
     }
   });
 
@@ -319,6 +320,17 @@ function handleRocketKill(ws, _msg) {
   room.players.forEach((other) => {
     if (other !== ws && other.readyState === WebSocket.OPEN) {
       send(other, { type: 'player_rocket_kill', playerId: ws.playerId });
+    }
+  });
+}
+
+// 火箭冲刺：转发给对手，对手生成残影动画
+function handleRocketDash(ws, _msg) {
+  const room = rooms[ws.roomId];
+  if (!room) return;
+  room.players.forEach((other) => {
+    if (other !== ws && other.readyState === WebSocket.OPEN) {
+      send(other, { type: 'player_rocket_dash', playerId: ws.playerId });
     }
   });
 }

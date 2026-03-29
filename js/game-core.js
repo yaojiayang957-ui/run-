@@ -98,10 +98,20 @@ export class Game {
     };
     this.network.onPickup      = (data) => this._onRemotePickup(data);
     this.network.onRoomCreated = (data) => { this.roomCode = data.code; this.state = STATE.ROOM_CREATED; };
-    this.network.onRoomError   = ()     => { this.state = STATE.INVITE; };
+    this.network.onRoomError   = ()     => { this.state = STATE.INVITE; this._promptCooldown = Date.now() + 800; };
+    this.network.onDisconnect  = ()     => {
+      if (this.state === STATE.ROOM_CREATED) {
+        this.roomCode = null;
+        this.state = STATE.INVITE;
+      }
+    };
     this.network.onGameOver    = (data) => this._onGameOver(data);
     this.network.onItemUsed    = (data) => {
       if (data.item === 'ice') this._freezeOpponents(data.byPlayerId);
+    };
+    this.network.onPlayerRocketDash = (data) => {
+      const p = this.players[data.playerId];
+      if (p && p.rocketDashSteps === 0) { p.rocketDashSteps = 8; p.rocketDashTimer = 0; }
     };
 
     this.roomCode = null;
@@ -322,6 +332,7 @@ export class Game {
   // ========== 触摸事件 ==========
   onTouchStart(touches) {
     if (!touches || touches.length === 0) return;
+    if (this._promptCooldown && Date.now() < this._promptCooldown) return;
     const touch = touches[0];
 
     if (this.state === STATE.LOGIN)     { this._handleLoginTouch(touch); return; }
@@ -543,6 +554,7 @@ export class Game {
       if (y > cy - 10  && y < cy + 36)  this.createOnlineRoom();
       if (y > cy + 50  && y < cy + 96) {
         const code = window.prompt('输入房间码（4位字母）');
+        this._promptCooldown = Date.now() + 800;
         if (code && code.trim()) this.joinOnlineRoom(code.trim().toUpperCase());
       }
       if (y > cy + 110 && y < cy + 156) this.state = STATE.MENU;
@@ -864,6 +876,7 @@ export class Game {
     if (p.rocketDashSteps > 0) return; // 冲刺中不能叠加
     p.rocketDashSteps = 8;
     p.rocketDashTimer = 0;
+    if (this.network.roomId !== null) this.network.sendRocketDash({ playerId });
   }
 
   // 火箭必杀：瞬间击杀所有存活对手，冷却15秒
@@ -1175,15 +1188,18 @@ export class Game {
             // 记录残影
             p.rocketTrail.push({ x: p.x, y: p.y, alpha: 0.55 });
             if (p.rocketTrail.length > 5) p.rocketTrail.shift();
-            // 向前移1格（跳过移动限速，直接操作坐标）
-            const targetRow = p.row + 1;
-            this._ensureLanes(targetRow + 5);
-            p.row = targetRow;
-            p.y   = -targetRow * 40;
-            if (targetRow > p.maxRow) { p.maxRow = targetRow; p.score = targetRow; }
-            p.squish = 0.6;
-            if (p.id === this.myPlayerId && this.network.roomId !== null) {
-              this.network.sendMove({ playerId: p.id, col: Math.round((p.x - 360) / 40), row: p.row });
+            // 远端玩家只生成残影，位置由 player_move 驱动
+            const isRemotePlayer = this.network.roomId !== null && p.id !== this.myPlayerId;
+            if (!isRemotePlayer) {
+              const targetRow = p.row + 1;
+              this._ensureLanes(targetRow + 5);
+              p.row = targetRow;
+              p.y   = -targetRow * 40;
+              if (targetRow > p.maxRow) { p.maxRow = targetRow; p.score = targetRow; }
+              p.squish = 0.6;
+              if (this.network.roomId !== null) {
+                this.network.sendMove({ playerId: p.id, col: Math.round((p.x - 360) / 40), row: p.row });
+              }
             }
           }
         } else {
